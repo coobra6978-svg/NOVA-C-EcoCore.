@@ -40,6 +40,7 @@ a{color:var(--teal);text-decoration:none;border-bottom:1px solid #51dfc077}a:hov
 .big-number{font-size:clamp(42px,6vw,72px);font-weight:850;letter-spacing:-.06em;color:var(--teal);line-height:1}
 .barline{height:9px;border-radius:20px;background:#1d3d4c;overflow:hidden;margin:7px 0 13px}.barline i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:20px}
 @media(max-width:700px){body{overflow:hidden}.top{height:48px;font-size:11px}.stage{padding:14px 16px}.slide{max-height:100%}.grid,.grid.three,.two-col{grid-template-columns:1fr}.grid{gap:10px;margin-top:15px}.card{padding:15px}.card p{font-size:14px}h2{margin-bottom:16px}.footer{height:62px;padding:0 12px;gap:8px}.controls button{padding:9px 11px}.controls button#full{display:none}.flow{gap:8px}.step{flex-basis:42%}table{min-width:580px}.big-number{font-size:48px}}
+@media(max-width:700px){.stage{display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:18px 16px 24px}.slide{max-height:none;overflow:visible;min-height:100%;margin:0 auto}.slide.active{display:block}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
