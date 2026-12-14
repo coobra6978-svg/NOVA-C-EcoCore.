@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071827">
+<title>NOVA-C EcoCore | Technical Overview v0.5</title>
+<style>
+:root{color-scheme:dark;--bg:#071827;--panel:#10283a;--panel2:#0c2232;--ink:#edf6f8;--muted:#a9c0ca;--teal:#51dfc0;--blue:#77b9ff;--line:#244456;--amber:#ffd18a}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}body{overflow:hidden}
+.deck{height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 82% 12%,#123b4a 0,transparent 36%),linear-gradient(145deg,#071827,#081d2b 62%,#0b2634)}
+.top{height:58px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,54px);border-bottom:1px solid #24445688;color:var(--muted);font-size:13px;letter-spacing:.04em}
+.brand{color:var(--ink);font-weight:750;letter-spacing:.08em}.brand span{color:var(--teal)}
+.stage{flex:1;min-height:0;display:grid;place-items:center;padding:clamp(16px,4vw,54px)}
+.slide{display:none;width:min(1120px,100%);max-height:100%;overflow:auto;animation:fade .25s ease}.slide.active{display:block}
+@keyframes fade{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
+.kicker{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(42px,7vw,82px);line-height:.98;letter-spacing:-.055em;margin:0 0 24px;max-width:900px}
+h2{font-size:clamp(30px,4.2vw,52px);line-height:1.04;letter-spacing:-.04em;margin:0 0 24px}
+h3{font-size:19px;margin:0 0 10px;color:#f5fbfc}
+p{font-size:clamp(16px,1.8vw,20px);line-height:1.55;color:var(--muted);max-width:850px;margin:0 0 18px}
+.lead{font-size:clamp(19px,2.4vw,27px);color:#d5e7eb;max-width:790px}
+.accent{color:var(--teal)}.blue{color:var(--blue)}.amber{color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:linear-gradient(145deg,#112c3e,#0d2332);border:1px solid var(--line);border-radius:18px;padding:clamp(17px,2.5vw,25px);min-width:0}
+.card p{font-size:15px;margin:0}.metric{font-size:clamp(27px,4vw,43px);font-weight:800;letter-spacing:-.04em;color:var(--teal);margin:7px 0}.small{font-size:13px;color:var(--muted)}
+.pill{display:inline-block;border:1px solid #397064;color:var(--teal);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;margin:4px 5px 4px 0}
+ul{padding-left:22px;color:#c5d8de;font-size:clamp(15px,1.7vw,18px);line-height:1.65}li{margin:7px 0}
+.flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:26px}.step{flex:1 1 145px;background:#102b3c;border:1px solid var(--line);border-radius:14px;padding:18px}.step b{display:block;color:var(--teal);font-size:14px;margin-bottom:8px}.step span{font-size:14px;color:#c2d5dc}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{color:var(--teal);font-weight:750}td{color:#d4e2e7}.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#0b2130}
+.callout{border-left:3px solid var(--teal);padding:13px 17px;background:#102c3b;border-radius:0 12px 12px 0;color:#d7e8eb;margin-top:20px;line-height:1.5}
+.footer{height:68px;flex:none;display:flex;align-items:center;gap:16px;padding:0 clamp(16px,4vw,54px);border-top:1px solid #24445688}
+.progress{height:3px;background:#1a3a4b;flex:1;border-radius:9px;overflow:hidden}.progress i{display:block;height:100%;width:8.33%;background:var(--teal);transition:width .2s}
+.controls{display:flex;align-items:center;gap:8px}.controls button{background:#123247;color:var(--ink);border:1px solid #31566a;border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer}.controls button.primary{background:var(--teal);color:#06221f;border-color:var(--teal);font-weight:800}.controls button:disabled{opacity:.35;cursor:not-allowed}.counter{font-variant-numeric:tabular-nums;color:var(--muted);min-width:54px;text-align:center;font-size:13px}
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid #51dfc077}a:hover{color:white}
+.note{font-size:13px!important;color:#9eb7c1!important}
+.hero-mark{width:68px;height:68px;border-radius:20px;background:linear-gradient(145deg,#51dfc0,#5b9fff);display:grid;place-items:center;color:#06221f;font-size:25px;font-weight:950;margin-bottom:30px;box-shadow:0 12px 42px #51dfc022}
+.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}
+.big-number{font-size:clamp(42px,6vw,72px);font-weight:850;letter-spacing:-.06em;color:var(--teal);line-height:1}
+.barline{height:9px;border-radius:20px;background:#1d3d4c;overflow:hidden;margin:7px 0 13px}.barline i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:20px}
+@media(max-width:700px){body{overflow:hidden}.top{height:48px;font-size:11px}.stage{padding:14px 16px}.slide{max-height:100%}.grid,.grid.three,.two-col{grid-template-columns:1fr}.grid{gap:10px;margin-top:15px}.card{padding:15px}.card p{font-size:14px}h2{margin-bottom:16px}.footer{height:62px;padding:0 12px;gap:8px}.controls button{padding:9px 11px}.controls button#full{display:none}.flow{gap:8px}.step{flex-basis:42%}table{min-width:580px}.big-number{font-size:48px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="deck">
+<header class="top"><div class="brand">NOVA-C <span>ECOCORE</span></div><div>TECHNICAL OVERVIEW · EXPERIMENTAL v0.5</div></header>
+<main class="stage" aria-live="polite">
+<section class="slide active">
+<div class="hero-mark">N</div><div class="kicker">Research prototype · Technical briefing</div>
+<h1>Energy-aware<br><span class="accent">workload scheduling</span></h1>
+<p class="lead">NOVA-C EcoCore explores how scheduling decisions can balance simulated energy cost, completion time and thermal load across a pool of compute servers.</p>
+<div style="margin-top:30px"><span class="pill">Version 0.5</span><span class="pill">Synthetic workloads</span><span class="pill">Offline experimentation</span></div>
+<p class="note" style="margin-top:28px">A research prototype seeking technical review and a real-world validation partner.</p>
+</section>
+<section class="slide">
+<div class="kicker">01 · The opportunity</div><h2>Scheduling is a <span class="accent">multi-objective</span> problem.</h2>
+<p>Compute placement affects several competing outcomes. A scheduler that optimizes one metric in isolation can create unacceptable trade-offs elsewhere.</p>
+<div class="grid three">
+<div class="card"><div class="metric">01</div><h3>Energy &amp; utilization</h3><p>Activation overhead and load distribution influence the modelled energy cost of running work.</p></div>
+<div class="card"><div class="metric">02</div><h3>Performance</h3><p>Concentrating work may reduce active servers but can increase completion time and bottleneck risk.</p></div>
+<div class="card"><div class="metric">03</div><h3>Thermal behaviour</h3><p>Load concentration and congestion can affect a modelled thermal index.</p></div>
+</div>
+<div class="callout">The question: can a scheduler explore these trade-offs without allowing a local energy gain to create an extreme performance regression?</div>
+</section>
+<section class="slide">
+<div class="kicker">02 · Scope</div><h2>What NOVA-C is — and <span class="amber">is not</span>.</h2>
+<div class="grid">
+<div class="card"><h3 class="accent">What it is</h3><ul><li>A browser-based scheduling simulation prototype.</li><li>Arabic and English interface.</li><li>Side-by-side comparison of Round Robin, Least Load and NOVA-C policies.</li><li>Configurable synthetic workloads and exportable experiment results.</li></ul></div>
+<div class="card"><h3 class="amber">What it is not</h3><ul><li>Not a production scheduler or orchestration platform.</li><li>Not validated against physical servers or live data-centre telemetry.</li><li>Not evidence of measured electricity or cooling savings.</li><li>Not independently security-audited or production-certified.</li></ul></div>
+</div>
+</section>
+<section class="slide">
+<div class="kicker">03 · Experiment workflow</div><h2>From workload definition to <span class="accent">comparable results</span>.</h2>
+<p>The prototype provides a repeatable offline loop for exploring scheduling behaviour under controlled assumptions.</p>
+<div class="flow">
+<div class="step"><b>01 · Configure</b><span>Task count, server pool, intensity and policy weights.</span></div>
+<div class="step"><b>02 · Generate</b><span>Create deterministic synthetic workload scenarios.</span></div>
+<div class="step"><b>03 · Schedule</b><span>Run each policy against the same task set.</span></div>
+<div class="step"><b>04 · Measure</b><span>Compare modelled energy, virtual time and thermal index.</span></div>
+<div class="step"><b>05 · Export</b><span>Download experiment records in CSV and JSON formats.</span></div>
+</div>
+<div class="callout">Same-input comparisons are central to the experiment: competing policies receive the same generated workload in each paired scenario.</div>
+</section>
+<section class="slide">
+<div class="kicker">04 · NOVA-C v0.5 method</div><h2>A guardrail against <span class="accent">over-concentration</span>.</h2>
+<p>Version 0.5 adds a projected-finish-time candidate filter and a load-balance term to the local scheduling score.</p>
+<div class="grid">
+<div class="card"><h3>1 · Projected finish</h3><p>For each server, estimate completion as (current load + task work) / server speed.</p><h3 style="margin-top:18px">2 · Candidate band</h3><p>Retain servers whose projected finish is within a locally calculated margin of the best candidate.</p></div>
+<div class="card"><h3>3 · Multi-factor score</h3><p>Evaluate weighted symmetric relative changes in modelled energy, time and heat.</p><h3 style="margin-top:18px">4 · Balance penalty</h3><p>Add a normalized marginal change in the sum of squared server completion loads (fixed weight 1.0).</p></div>
+</div>
+<p class="note" style="margin-top:18px">The 15% factor defines a local candidate margin; it is not a guarantee that final metrics remain within 15% of a baseline.</p>
+</section>
+<section class="slide">
+<div class="kicker">05 · Validation design</div><h2>Repeatable tests, <span class="accent">explicit assumptions</span>.</h2>
+<div class="grid three">
+<div class="card"><div class="big-number">2,100</div><h3>Paired scenarios</h3><p>Three workload families × seven configurations × 100 seeds.</p></div>
+<div class="card"><div class="big-number">4</div><h3>Policies compared</h3><p>Round Robin, Least Load, NOVA-C v0.4 and NOVA-C v0.5.</p></div>
+<div class="card"><div class="big-number">1,500</div><h3>Weight stress cases</h3><p>Five weight presets across 300 paired scenarios per preset.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Workload families</h3><p><span class="pill">Uniform</span><span class="pill">Mixed</span><span class="pill">Heavy-first</span> Each policy receives identical task inputs within each scenario. All reported outputs were finite.</p></div>
+<p class="note" style="margin-top:14px">The experiments are software-level simulations with synthetic, uncalibrated units—not hardware benchmarks.</p>
+</section>
+<section class="slide">
+<div class="kicker">06 · Aggregate results</div><h2>v0.5 vs. <span class="accent">Least Load</span>.</h2>
+<p>Mean outcomes across 2,100 paired synthetic scenarios, using the default weights.</p>
+<div class="grid three">
+<div class="card"><div class="small">Modelled energy</div><div class="metric">+0.25%</div><p>Slightly higher than Least Load.</p></div>
+<div class="card"><div class="small">Virtual completion time</div><div class="metric">+5.17%</div><p>Higher than Least Load on average.</p></div>
+<div class="card"><div class="small">Thermal index</div><div class="metric">−8.95%</div><p>Lower than Least Load on average.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Time-regression tail: cases more than 10% worse than Least Load</h3>
+<div style="display:grid;grid-template-columns:90px 1fr 60px;gap:10px;align-items:center;margin-top:12px"><span>v0.4</span><div class="barline"><i style="width:100%"></i></div><b>396</b><span>v0.5</span><div class="barline"><i style="width:5.05%"></i></div><b>20</b></div>
+<p class="note">Worst observed time regression: 188.3% in v0.4 versus 24.0% in v0.5. This is a reduction in a tested failure mode, not proof of universal superiority.</p></div>
+</section>
+<section class="slide">
+<div class="kicker">07 · Diagnostic edge case</div><h2>Why the v0.5 guardrail <span class="accent">matters</span>.</h2>
+<p>Mixed workload · 20 tasks · 16 servers · intensity 1 · seed 63. Lower is better for energy, virtual time and thermal index.</p>
+<div class="tablewrap"><table><thead><tr><th>Policy</th><th>Energy units</th><th>Virtual time</th><th>Thermal index</th><th>Active servers</th></tr></thead><tbody>
+<tr><td>Round Robin</td><td>144.345</td><td>5.797</td><td>23.362</td><td>16</td></tr>
+<tr><td>Least Load</td><td>144.312</td><td>5.297</td><td>23.236</td><td>16</td></tr>
+<tr><td>NOVA-C v0.4</td><td>30.519</td><td>15.270</td><td>26.756</td><td>1</td></tr>
+<tr><td><b>NOVA-C v0.5</b></td><td><b>144.518</b></td><td><b>4.360</b></td><td><b>23.037</b></td><td><b>16</b></td></tr>
+</tbody></table></div>
+<div class="callout">In this case v0.4 concentrated all work on one server: energy fell sharply, but completion time and thermal index worsened. v0.5 avoided that collapse. This is one diagnostic case, not a general performance claim.</div>
+</section>
+<section class="slide">
+<div class="kicker">08 · Proposed pilot</div><h2>Validate safely before touching <span class="accent">production</span>.</h2>
+<div class="flow">
+<div class="step"><b>1 · Review</b><span>Partner engineers inspect assumptions, code and metrics.</span></div>
+<div class="step"><b>2 · Offline replay</b><span>Run anonymized historical traces in an isolated environment.</span></div>
+<div class="step"><b>3 · Shadow mode</b><span>Generate recommendations without controlling workloads.</span></div>
+<div class="step"><b>4 · Evaluate</b><span>Compare measured outcomes against agreed baselines and SLAs.</span></div>
+</div>
+<div class="callout"><b class="accent">Safety boundary:</b> no live workload steering, automated actuation or production deployment is proposed at this stage.</div>
+</section>
+<section class="slide">
+<div class="kicker">09 · Partner contribution</div><h2>What a data-centre partner can help establish.</h2>
+<div class="grid">
+<div class="card"><h3>Useful inputs</h3><ul><li>Anonymized workload traces or representative replay sets.</li><li>Server profiles: CPU capacity, speed and power characteristics.</li><li>Telemetry definitions and thermal constraints.</li><li>Operational constraints, SLAs and scheduling policies.</li></ul></div>
+<div class="card"><h3>KPIs for a real evaluation</h3><ul><li>Measured energy per completed job.</li><li>p50 / p95 / p99 latency and throughput.</li><li>Server utilization and idle/active power.</li><li>Temperature, cooling demand and SLA violations.</li></ul></div>
+</div>
+<p class="note" style="margin-top:18px">A partner-led measurement protocol is essential before making any claim about energy efficiency or operational benefit.</p>
+</section>
+<section class="slide">
+<div class="kicker">10 · Limitations &amp; next step</div><h2>Evidence first. <span class="accent">Claims later.</span></h2>
+<div class="grid">
+<div class="card"><h3>Current limitations</h3><ul><li>All workloads and machine behaviour are synthetic.</li><li>Energy and thermal units are not calibrated to physical systems.</li><li>No real hardware or production trace validation.</li><li>No independent security, reliability or production audit.</li><li>No manual visual QA in a real browser across devices.</li></ul></div>
+<div class="card"><h3>Recommended next step</h3><p class="lead" style="font-size:21px">A technical review with a research or data-centre partner.</p><p>Agree on a small offline replay study, measurable acceptance criteria, data handling and a safety boundary before any further integration.</p><span class="pill">Offline only</span><span class="pill">Partner measured</span><span class="pill">No production control</span></div>
+</div>
+</section>
+<section class="slide">
+<div class="kicker">11 · Explore &amp; collaborate</div><h2>Review the prototype.<br><span class="accent">Help validate the hypothesis.</span></h2>
+<div class="grid">
+<div class="card"><h3>Project resources</h3><p><a href="https://coobra6978-svg.github.io/NOVA-C-EcoCore./index-v05.html" target="_blank" rel="noopener">Open v0.5 prototype ↗</a></p><p><a href="https://github.com/coobra6978-svg/NOVA-C-EcoCore." target="_blank" rel="noopener">Source repository ↗</a></p><p><a href="https://github.com/coobra6978-svg/NOVA-C-EcoCore./blob/main/VALIDATION-v0.5.md" target="_blank" rel="noopener">Validation report ↗</a></p><p><a href="https://github.com/coobra6978-svg/NOVA-C-EcoCore./blob/main/RELEASE-v0.5.md" target="_blank" rel="noopener">Release notes ↗</a></p></div>
+<div class="card"><h3>Collaboration request</h3><p>Seeking a technical partner for independent review, offline trace replay and measurement design.</p><p style="margin-top:22px"><b class="accent">Project contact</b><br><span class="small">[Project contact to be added]</span></p></div>
+</div>
+<p class="note" style="margin-top:20px">NOVA-C EcoCore v0.5 is an experimental research prototype. All results shown are from synthetic, uncalibrated simulations.</p>
+</section>
+</main>
+<footer class="footer"><div class="progress"><i id="progress"></i></div><div class="controls"><button id="prev" type="button" aria-label="Previous slide">← Back</button><span class="counter" id="counter">01 / 12</span><button id="next" class="primary" type="button" aria-label="Next slide">Next →</button><button id="full" type="button" aria-label="Toggle fullscreen">⛶</button></div></footer>
+</div>
+<script>
+(()=>{const slides=[...document.querySelectorAll('.slide')];const prev=document.getElementById('prev'),next=document.getElementById('next'),counter=document.getElementById('counter'),progress=document.getElementById('progress');let current=0;function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===current));counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');progress.style.width=((current+1)/slides.length*100)+'%';prev.disabled=current===0;next.disabled=current===slides.length-1;document.title='NOVA-C EcoCore | '+(current+1)+' of '+slides.length;}prev.addEventListener('click',()=>show(current-1));next.addEventListener('click',()=>show(current+1));document.getElementById('full').addEventListener('click',()=>{if(!document.fullscreenElement){document.documentElement.requestFullscreen?.().catch(()=>{});}else{document.exitFullscreen?.();}});document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1);}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current-1);}else if(e.key==='Home'){show(0);}else if(e.key==='End'){show(slides.length-1);}});let startX=null;document.querySelector('.stage').addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;},{passive:true});document.querySelector('.stage').addEventListener('touchend',e=>{if(startX===null)return;const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>55)show(current+(dx<0?1:-1));startX=null;},{passive:true});show(0);})();
+</script>
+</body>
+</html>
